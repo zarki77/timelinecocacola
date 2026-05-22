@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Línea de Tiempo: Historia de Coca-Cola</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Georgia', serif;
+    background: #1a0a0a;
+    color: #f5f5f5;
+    overflow-x: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #C1000C 0%, #8B0000 100%);
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+  header h1 {
+    font-size: 2.2em;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+  }
+  header p {
+    margin-top: 8px;
+    font-size: 1em;
+    color: #ffcccc;
+    font-style: italic;
+  }
+  .timeline-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+    position: relative;
+  }
+  .timeline-line {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    background: linear-gradient(to bottom, #C1000C, #8B0000);
+    top: 0;
+    bottom: 0;
+    z-index: 0;
+  }
+  .event {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 60px;
+    position: relative;
+    z-index: 1;
+  }
+  .event.left { flex-direction: row; }
+  .event.right { flex-direction: row-reverse; }
+  .event-content {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(193,0,12,0.4);
+    border-radius: 12px;
+    padding: 20px;
+    width: 44%;
+    position: relative;
+    backdrop-filter: blur(5px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .event-content:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 30px rgba(193,0,12,0.3);
+  }
+  .event.left .event-content { margin-right: 6%; }
+  .event.right .event-content { margin-left: 6%; }
+  .event-dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: #C1000C;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 12px rgba(193,0,12,0.8);
+    top: 20px;
+    z-index: 2;
+  }
+  .event-year {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #C1000C;
+    margin-bottom: 6px;
+  }
+  .event-title {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .event-desc {
+    font-size: 0.88em;
+    color: #cccccc;
+    line-height: 1.5;
+  }
+  .event-img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: rgba(193,0,12,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3em;
+    overflow: hidden;
+  }
+  .img-placeholder {
+    width: 100%;
+    height: 140px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3em;
+    background: linear-gradient(135deg, rgba(193,0,12,0.3), rgba(139,0,0,0.5));
+  }
+  footer {
+    background: #0a0000;
+    text-align: center;
+    padding: 30px;
+    color: #666;
+    font-size: 0.85em;
+    border-top: 1px solid rgba(193,0,12,0.3);
+  }
+  @media (max-width: 700px) {
+    .timeline-line { left: 20px; }
+    .event { flex-direction: column !important; }
+    .event-content { width: 100%; margin-left: 50px !important; margin-right: 0 !important; }
+    .event-dot { left: 20px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🥤 Línea de Tiempo: Historia de Coca-Cola</h1>
+  <p>Desde Atlanta, Georgia (1886) hasta los desafíos globales del Siglo XXI</p>
+</header>
+
+<div class="timeline-container">
+  <div class="timeline-line"></div>
+
+  <!-- 1886 -->
+  <div class="event left">
+    <div class="event-content">
+      <div class="img-placeholder">🧪</div>
+      <div class="event-year">1886</div>
+      <div class="event-title">Nacimiento de Coca-Cola</div>
+      <div class="event-desc">El 8 de mayo, el Dr. John S. Pemberton crea un jarabe medicinal en Atlanta, Georgia. Se vende en la Farmacia Jacob's mezclado con agua carbonatada. En su primer año, solo se sirvieron 9 bebidas al día. Frank Robinson sugiere el icónico nombre "Coca-Cola" y diseña la caligrafía.</div>
+    </div>
+    <div class="event-dot"></div>
+  </div>
+
+  <!-- 1892 -->
+  <div class="event right">
+    <div class="event-content">
+      <div class="img-placeholder">🏢</div>
+      <div class="event-year">1892</div>
+      <div class="event-title">Fundación de The Coca-Cola Company</div>
+      <div class="event-desc">Asa Griggs Candler formaliza la creación de The Coca-Cola Company con un capital inicial de $100,000 USD. Introduce el modelo de franquicias de embotellado, pilar del sistema global de distribución que persiste hasta hoy.</div>
+    </div>
+    <div class="event-dot"></div>
+  </div>
+
+  <!-- 1916 -->
+  <div class="event left">
+    <div class="event-content">
+      <div class="img-placeholder">🍾</div>
+      <div class="event-year">1916</div>
+      <div class="event-title">La Botella Contour</div>
+      <div class="event-desc">Tras un concurso de diseño, nace la icónica "botella contour". Se convierte en símbolo universal de la marca. La botella fue diseñada para ser reconocible incluso a oscuras o si estuviera rota. Hoy es una de las formas más reconocidas del mundo.</div>
+    </div>
+    <div class="event-dot"></div>
+  </div>
+
+  <!-- 1929 -->
+  <div class="event right">
+    <div class="event-content">
+      <div class="img-placeholder">🌍</div>
+      <div class="event-year">1929</div>
+      <div class="event-title">Expansión Global & "Happiness Machines"</div>
+      <div class="event-desc">Coca-Cola se expande a más de 76 países. Durante la Gran Depresión, la empresa mantiene su expansión mientras la economía colapsa. Introduce dispensadores automáticos en la Feria Mundial de Chicago (1933), revolucionando la distribución masiva.</div>
+    </div>
+    <div class="event-dot"></div>
+  </div>
+
+  <!-- 1944 -->
+  <div class="event left">
+    <div class="event-content">
+      <div class="img-placeholder">🪖</div>
+      <div class="event-year">1944</div>
+      <div class="event-title">Coca-Cola en la Segunda Guerra Mundial</div>
+      <div class="event-desc">El Gral. Eisenhower solicita personalmente el envío de Coca-Cola a las tropas aliadas. Se instalan más de 60 plantas embotelladoras de campaña. La bebida se convierte en símbolo de la cultura americana y vector de expansión geopolítica de EE.UU. post-guerra.</div>
+    </div>
+    <div class="event-dot"></div>
+  </div>
+
+  <!-- 1960 -->
+  <div class="event right">
+    <div class="event-content">
+      <div class="img-placeholder">🥤</div>
+      <div class="event-year">1960</div>
+      <div class="event-title">La Lata y Nuevas Presentaciones</div>
+      <div class="event-desc">Se introduce la lata de aluminio como presentación comercial. Coca-Cola supera las 100 plantas embotelladoras en el mundo. La innovación en empaque permite mayor distribución y acceso a nuevos mercados, acelerando su posición como líder mundial.</div>
+    </div>
+    <div class="event-dot"></div>
+  </div>
+
+  <!-- 1985 -->
+  <div class="event left">
+    <div class="event-content">
+      <div class="img-placeholder">😱</div>
+      <div class="event-year">1985</div>
+      <div class="event-title">"New Coke": El Mayor Error Corporativo</div>
+      <div class="event-desc">Coca-Cola lanza "New Coke" para competir con Pepsi. La reacción pública fue devastadora: protestas masivas, llamadas al servicio al cliente (400,000 quejas), y una crisis de imagen sin precedentes. Apenas 79 días después, restaura la fórmula original como "Coca-Cola Classic".</div>
+    </div>
+    <div class="event-dot"></div>
+  </div>
+
+  <!-- 1993 -->
+  <div class="event right">
+    <div class="event-content">
+      <div class="img-placeholder">🐻</div>
+      <div class="event-year">1993</div>
+      <div class="event-title">Los Osos Polares y la Era Digital</div>
+      <div class="event-desc">Aparecen por primera vez los osos polares de Coca-Cola en publicidad televisiva durante los Premios de la Academia. La campaña se convierte en un hito del marketing global. En la misma década, la marca supera los $50 mil millones en valor de marca.</div>
+    </div>
+    <div class="event-dot"></div>
+  </div>
+
+  <!-- 2004 -->
+  <div class="event left">
+    <div class="event-content">
+      <div class="img-placeholder">⚖️</div>
+      <div class="event-year">2004</div>
+      <div class="event-title">Controversia Fiscal: Paraísos Tributarios</div>
+      <div class="event-desc">Durante la "repatriación holiday" del Congreso de EE.UU., Coca-Cola repatría $7,500 millones desde subsidiarias offshore; el 80% provenía de paraísos fiscales conocidos. Se revelan 13 subsidiarias en jurisdicciones de baja tributación, incluidas 3 en las Islas Caimán.</div>
+    </div>
+    <div class="event-dot"></div>
+  </div>
+
+  <!-- 2012 -->
+  <div class="event right">
+    <div class="event-content">
+      <div class="img-placeholder">📈</div>
+      <div class="event-year">2012</div>
+      <div class="event-title">Pico Histórico de Ingresos</div>
+      <div class="event-desc">Coca-Cola alcanza su máximo histórico de ingresos, superando los $48,000 millones USD. La empresa emplea más de 100,000 personas globalmente. Es el pico de empleo y facturación de la compañía hasta la fecha. Opera en más de 200 países y territorios.</div>
+    </div>
+    <div class="event-dot"></div>
+  </div>
+
+  <!-- 2020 -->
+  <div class="event left">
+    <div class="event-content">
+      <div class="img-placeholder">😷</div>
+      <div class="event-year">2020</div>
+      <div class="event-title">Pandemia COVID-19 y Reestructuración</div>
+      <div class="event-desc">La pandemia obliga a Coca-Cola a reducir su portafolio de marcas de 400 a 200. Se anuncian despidos masivos: más de 4,000 empleados afectados en EE.UU. (plan "voluntary separation"). Los ingresos caen a $33,000 millones, el nivel más bajo desde 2009.</div>
+    </div>
+    <div class="event-dot"></div>
+  </div>
+
+  <!-- 2024-2025 -->
+  <div class="event right">
+    <div class="event-content">
+      <div class="img-placeholder">🌐</div>
+      <div class="event-year">2024-2025</div>
+      <div class="event-title">Aranceles Trump y Conflictos Geopolíticos</div>
+      <div class="event-desc">Trump impone aranceles del 25% al aluminio, afectando directamente los costos de enlatado de Coca-Cola. La empresa reporta ingresos de $47,940 millones (2025) y planea un posible cambio a botellas plásticas. El IRS gana un caso de $9,000 millones por precios de transferencia. La empresa opera con 65,900 empleados globalmente.</div>
+    </div>
+    <div class="event-dot"></div>
+  </div>
+
+</div>
+
+<footer>
+  <p>📚 Fuentes: Coca-Cola Company Official History | Fortune | IRS Tax Court | ITEP | Atlanta Journal-Constitution | 2025</p>
+  <p style="margin-top:8px;">Elaborado para análisis académico en Geografía Política · Grupo 2</p>
+</footer>
+</body>
+</html>
